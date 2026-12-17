@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Magnetic tile idea library</title>
+<meta name="claude:search" content="A searchable library of build-and-learn ideas for magnetic tiles such as Connetix and Cleverclixx. Filter by category, age and extra pieces needed, open an idea for steps, what it teaches and a harder twist, mark favourites and ideas you've tried, or hit Surprise me. Bright translucent rainbow tile illustration on a white page, like a kids' activity card deck.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#15131f);--ink:light-dark(#1c1a2b,#f3f1fb);--soft:light-dark(#5b5870,#b8b4cc);--card:light-dark(#f6f4fd,#211e30);--line:light-dark(#e3e0ef,#34304a);--acc:light-dark(#e8336d,#ff6b97);
+--red:#ff4d5e;--org:#ff9a1f;--yel:#ffd21f;--grn:#2fc46b;--blu:#2f8bff;--pur:#8c5cff}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Nunito,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Fredoka,Nunito,sans-serif;line-height:1.05;margin:0}
+.band{padding-block:clamp(24px,4vw,56px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+header{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(16px,4vw,48px);align-items:center}
+header h1{font-size:clamp(34px,5.4vw,52px);font-weight:700}
+header p{font-size:17px;color:var(--soft);max-width:34em;margin:14px 0 0}
+.stat{margin-top:22px;display:flex;gap:28px;flex-wrap:wrap}
+.stat b{display:block;font:700 34px/1 Fredoka,sans-serif;color:var(--acc)}
+.stat span{color:var(--soft);font-size:14px}
+svg.hero{width:100%;height:auto;max-height:380px}
+@media(max-width:720px){header{grid-template-columns:1fr}svg.hero{max-height:240px;order:-1}}
+.tools{position:sticky;top:0;z-index:5;background:var(--bg);border-block:1px solid var(--line);padding-block:12px}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.row+.row{margin-top:10px}
+input,select,button{font:inherit;font-size:16px;color:var(--ink)}
+input[type=search],select{min-height:44px;border:2px solid var(--line);background:var(--card);border-radius:12px;padding:0 12px}
+input[type=search]{flex:1 1 220px}
+button{min-height:44px;border:0;border-radius:999px;padding:0 16px;background:var(--card);cursor:pointer;font-weight:700}
+button:focus-visible,input:focus-visible,select:focus-visible,.idea:focus-visible{outline:3px solid var(--blu);outline-offset:2px}
+.chip{border:2px solid var(--line);background:transparent;display:inline-flex;gap:8px;align-items:center}
+.chip i{width:12px;height:12px;border-radius:3px;background:var(--c)}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+#surprise{background:var(--acc);color:#fff}
+.count{color:var(--soft);font-size:14px;margin-left:auto}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,270px),1fr));gap:16px}
+.idea{all:unset;box-sizing:border-box;cursor:pointer;background:var(--card);border-radius:18px;padding:18px;display:flex;flex-direction:column;gap:10px;position:relative;border-top:8px solid var(--c)}
+.idea:hover{transform:translateY(-2px)}
+.idea h3{font-size:21px;font-weight:600;padding-right:40px}
+.idea p{margin:0;color:var(--soft);font-size:15px}
+.meta{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto}
+.tag{font-size:13px;font-weight:700;padding:3px 10px;border-radius:999px;background:var(--bg)}
+.tag.need{color:var(--acc)}
+.flags{position:absolute;top:14px;right:14px;font:700 13px Fredoka,sans-serif;color:var(--soft)}
+.flags .f{color:var(--acc);font-size:22px}
+.dots{letter-spacing:2px;color:var(--c)}
+.empty{padding:40px 0;color:var(--soft);font-size:18px}
+dialog{border:0;border-radius:22px;padding:0;max-width:640px;width:calc(100% - 32px);background:var(--bg);color:var(--ink);box-shadow:0 20px 60px #0006}
+dialog::backdrop{background:#120f2299}
+.dh{background:var(--c);color:#1c1a2b;padding:22px 24px}
+.dh h2{font-size:clamp(28px,5vw,38px)}
+.dh .tag{background:#ffffffcc;color:#1c1a2b}
+.db{padding:20px 24px 24px;max-height:65vh;overflow:auto}
+.db h3{font-size:18px;margin:18px 0 6px}
+.db ol{padding-left:22px;margin:0}
+.db li{margin-bottom:6px}
+.db p{margin:0}
+.twist{background:var(--card);border-radius:14px;padding:12px 14px;margin-top:18px}
+.acts{display:flex;gap:8px;flex-wrap:wrap;padding:0 24px 22px}
+.acts .on{background:var(--ink);color:var(--bg)}
+.acts .x{margin-left:auto}
+footer{color:var(--soft);font-size:14px}
+@media(prefers-reduced-motion:no-preference){.idea{transition:transform .15s}}
+</style>
+</head>
+<body>
+<div class="band"><header class="wrap">
+  <div>
+    <h1>Magnetic tile idea library</h1>
+    <p>Things to build, test and play with Connetix, Cleverclixx or any compatible magnetic tiles. Each idea has steps, what it teaches, and a harder twist.</p>
+    <div class="stat"><div><b id="sTotal">0</b><span>ideas</span></div><div><b id="sDone">0</b><span>tried</span></div><div><b id="sFav">0</b><span>favourites</span></div></div>
+  </div>
+  <svg class="hero" viewBox="0 0 520 380" role="img" aria-label="A rainbow castle built from translucent magnetic tiles">
+    <defs><linearGradient id="fl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="var(--line)"/><stop offset="1" stop-color="var(--bg)"/></linearGradient></defs>
+    <ellipse cx="260" cy="352" rx="235" ry="18" fill="var(--line)"/>
+    <g stroke="#fff" stroke-width="4" stroke-linejoin="round" fill-opacity=".72">
+      <!-- left tower -->
+      <rect x="60" y="230" width="70" height="70" fill="var(--blu)"/><rect x="60" y="160" width="70" height="70" fill="var(--grn)"/>
+      <polygon points="60,160 130,160 95,100" fill="var(--red)"/>
+      <rect x="60" y="300" width="70" height="45" fill="var(--pur)"/>
+      <!-- middle wall -->
+      <rect x="130" y="275" width="70" height="70" fill="var(--yel)"/><rect x="200" y="275" width="70" height="70" fill="var(--org)"/>
+      <rect x="270" y="275" width="70" height="70" fill="var(--yel)"/>
+      <rect x="130" y="205" width="70" height="70" fill="var(--red)"/><rect x="270" y="205" width="70" height="70" fill="var(--blu)"/>
+      <polygon points="200,275 270,275 270,205 200,205" fill="var(--pur)" fill-opacity=".35"/>
+      <polygon points="130,205 200,205 165,145" fill="var(--grn)"/><polygon points="270,205 340,205 305,145" fill="var(--org)"/>
+      <!-- right tower -->
+      <rect x="340" y="275" width="70" height="70" fill="var(--grn)"/><rect x="340" y="205" width="70" height="70" fill="var(--pur)"/>
+      <rect x="340" y="135" width="70" height="70" fill="var(--yel)"/><rect x="340" y="65" width="70" height="70" fill="var(--red)"/>
+      <polygon points="340,65 410,65 375,8" fill="var(--blu)"/>
+      <!-- side prism -->
+      <polygon points="410,345 480,345 410,275" fill="var(--org)"/>
+    </g>
+    <path d="M214 345v-40a21 21 0 0 1 42 0v40z" fill="var(--bg)" opacity=".85"/>
+    <circle cx="455" cy="330" r="12" fill="#c9c6d6" stroke="#fff" stroke-width="3"/>
+  </svg>
+</header></div>
+
+<div class="tools band" style="padding-block:12px"><div class="wrap">
+  <div class="row">
+    <input id="q" type="search" placeholder="Search ideas, e.g. bridge, hexagon, colours" aria-label="Search ideas">
+    <select id="age" aria-label="Age"><option value="0">Any age</option><option value="3">Ages 3+</option><option value="5">Ages 5+</option><option value="7">Ages 7+</option></select>
+    <select id="need" aria-label="Extra pieces"><option value="">Any pieces</option><option value="none">Basic tiles only</option><option value="Ball run">Ball run pieces</option><option value="Cars">Cars / roadway</option><option value="Torch">Torch or window</option></select>
+    <button id="surprise">Surprise me</button>
+  </div>
+  <div class="row" id="cats"></div>
+</div></div>
+
+<main class="band"><div class="wrap">
+  <div class="row" style="margin-bottom:16px"><span id="count" class="count" style="margin-left:0"></span></div>
+  <div id="grid" class="grid"></div>
+</div></main>
+
+<footer class="band"><div class="wrap">Ideas work with standard square, rectangle and triangle magnetic tiles. Ball-run and car ideas need those add-on packs, which both brands sell. Supervise little ones: loose magnets are a swallowing hazard, so retire any cracked tile. Your favourites and ticks are saved in this browser only.</div></footer>
+
+<dialog id="dlg" aria-labelledby="dT"></dialog>
+
+<script>
+{
+const CATS=[
+ {k:'Build',c:'var(--blu)'},{k:'Maths',c:'var(--yel)'},{k:'Science',c:'var(--grn)'},
+ {k:'Pretend play',c:'var(--org)'},{k:'Challenge',c:'var(--red)'},{k:'Ball run & cars',c:'var(--pur)'}];
+const I=[
+['tower','Tallest rainbow tower','Challenge',3,1,'none','Squares and triangles, as many as you like','Build the tallest tower you can before it wobbles.',['Start with a 2×2 square base.','Add floors one colour at a time.','When it wobbles, stop and measure it against your body.','Try again with a wider base and compare.'],'Wider bases are more stable. You are lowering the centre of gravity.','Use only 20 tiles. Who can go highest with the same amount?'],
+['cube','Cube detective','Maths',3,1,'none','6 squares','Make a cube and count everything about it.',['Lay 4 squares in a ring and stand them up.','Snap one on top and one underneath.','Count the faces, edges (where two tiles meet) and corners.'],'A cube has 6 faces, 12 edges and 8 vertices. These are the words for 3D shapes.','Build a cube twice as wide. How many small squares does it take? (24.)'],
+['pyr','Pyramid family','Maths',5,1,'none','1 square, 8 triangles','Build a square pyramid and a triangle pyramid, then compare them.',['Square pyramid: one square base and 4 triangles leaning in.','Tetrahedron: 3 triangles around a triangle base.','Count faces, edges and corners on each.'],'Faces + corners − edges = 2 for both. That is Euler\'s formula, and young kids can check it.','Join two square pyramids base to base to make an octahedron.'],
+['nets','Will it fold? Cube nets','Maths',7,2,'none','6 squares','Lay out flat patterns and predict which ones fold into a cube.',['Make a cross shape flat on the floor and fold it up.','Try a straight line of 6. Does it work?','Find as many patterns that fold as you can.'],'There are exactly 11 different nets of a cube. This is visualising 3D from 2D.','Find the nets of a square pyramid and a triangular prism.'],
+['mix','Colour mixing window','Science',3,1,'Torch','Red, yellow and blue tiles','Overlap see-through tiles on a sunny window to make new colours.',['Stick a yellow tile to the window (or hold it up to light).','Lay a blue one over half of it. What appears?','Try red with yellow, and red with blue.'],'Colour filters subtract light, so yellow + blue lets through green.','Can you make brown or black by stacking three colours?'],
+['shadow','Coloured shadow theatre','Science',3,1,'Torch','Any tiles, a torch, a white wall','Shine a torch through a build and watch coloured shadows.',['Darken the room and point a torch at a wall.','Hold a tile tower between the torch and the wall.','Move it closer to the torch and further away.'],'Closer to the light = bigger shadow. See-through tiles make coloured shadows; solid things make dark ones.','Tell a story with a shadow castle and a shadow dragon.'],
+['magnet','Magnet hunt','Science',3,1,'none','2–3 tiles','Walk around the house testing which things a tile sticks to.',['Guess first: will it stick?','Test fridge, spoon, door handle, foil, coins, key.','Sort finds into "sticks" and "doesn\'t stick" piles.'],'Magnets attract iron and steel, not aluminium, plastic or wood. Guess, then test: that is a real experiment.','Keep tiles away from phones and bank cards. Find out why.'],
+['poles','Push or pull?','Science',5,1,'none','2 squares','Find out why tiles sometimes flip or push each other away.',['Slide two tiles edge to edge slowly.','Turn one around. Do they snap or shove?','Notice the tile spinning itself to connect.'],'Like poles repel, opposites attract. The magnets inside spin so tiles always connect.','Push a tile across the table with another one without touching it.'],
+['sym','Mirror butterfly','Maths',3,1,'none','Pairs of matching shapes','One person builds half a flat picture; the other mirrors it.',['Lay a line of tiles as the mirror line.','Build half a butterfly on one side.','Partner copies it exactly, mirrored.'],'Line symmetry: each piece has a twin the same distance from the line.','Try two mirror lines to make a four-way snowflake.'],
+['pattern','Pattern train','Maths',3,1,'none','Squares in 3–4 colours','Make a long train of colours that follows a rule.',['Start easy: red, blue, red, blue…','Ask the child to guess what comes next.','Level up: red, red, blue or red, blue, yellow.'],'Spotting and continuing patterns is early algebra.','Make a growing pattern: 1 red, 2 blue, 3 red, 4 blue…'],
+['hex','Hexagon flower','Maths',5,1,'none','6 equilateral triangles + more','Snap 6 triangles round a point to make a hexagon, then grow a flower.',['Join 6 triangles point to point.','Add a ring of triangles round the outside.','Count how many triangles each ring needs.'],'6 × 60° = 360°: a full turn. Each ring needs 12 more triangles than the one before.','Which other shapes fit round a point with no gaps? (Squares: 4.)'],
+['frac','Fraction tiles','Maths',5,2,'none','Squares, rectangles, right triangles','Show halves and quarters using tiles that fit inside a square.',['Cover a square with 2 rectangles. Each one is a half.','Cover it with 2 right-angle triangles. Also halves!','Build a hexagon from 6 triangles. What fraction is one?'],'Halves can look different and still be equal. Hexagon triangles show sixths.','Make a shape that is one-third red.'],
+['stairs','Counting stairs','Maths',5,2,'none','About 15 cubes or 30 squares','Build a staircase 1, 2, 3, 4, 5 tiles high.',['Step 1: one square standing up.','Step 2: a column of two, and so on.','Count the total tiles used each time.'],'1, 3, 6, 10, 15 are the triangular numbers.','Predict how many tiles a 10-step staircase needs (55).'],
+['area','Big square, small squares','Maths',7,2,'none','16+ small squares','Build bigger and bigger squares on the floor and count tiles and edges.',['Make 2×2, then 3×3, then 4×4.','Count tiles inside (area) and tile edges round the outside (perimeter).','Write the numbers in a little table.'],'Area grows 4, 9, 16 (square numbers); perimeter grows 8, 12, 16.','Can a rectangle have the same area but a bigger perimeter?'],
+['prism','Prism hunt','Maths',5,2,'none','Triangles, squares, rectangles','Make a tent shape (triangular prism) and find real prisms at home.',['Stand 2 triangles up as ends.','Join them with 3 squares or rectangles.','Hunt the house: chocolate box, tent, roof?'],'A prism has the same shape all the way through.','Build a hexagonal prism. How many tiles?'],
+['castle','Drawbridge castle','Build',3,1,'none','Squares, triangles, rectangles','Build a castle with towers, a gate and a drawbridge.',['Four towers of stacked squares at the corners.','Join them with walls, leaving a gap for the gate.','Hinge a rectangle at the gate as a drawbridge.','Triangle roofs on the towers.'],'Planning corners first, then filling in: early design thinking.','Add a second floor that a toy figure can stand on.'],
+['dome','Igloo dome','Build',5,2,'none','Lots of triangles','Make a rounded dome out of only triangles.',['Make a ring of triangles alternating up and down.','Lean the next row inward.','Close the top with a hexagon of triangles.'],'Triangles make rigid, curved shapes. Geodesic domes use the same trick.','How big can you go before it collapses?'],
+['house','Animal hotel','Pretend play',3,1,'none','Any tiles, toy animals','Build rooms for toy animals, one colour per animal.',['Ask each animal what kind of room it wants.','Build one box room per guest.','Add doors, beds (flat tiles) and a roof.'],'Storytelling, sorting and spatial words: inside, on top, next to.','Add a lift between floors.'],
+['rocket','Rocket & launchpad','Pretend play',3,1,'none','Squares, triangles','Build a tall rocket and a countdown launchpad.',['Stack squares into a tube.','Triangle nose cone on top.','Flat triangle fins at the bottom.','Countdown from 10 and "launch".'],'Counting backwards and naming 3D shapes.','Build a space station with docking ports for the rocket.'],
+['shop','Tile shop','Pretend play',3,1,'none','Any tiles, play coins','Build a shop counter and sell little tile creations.',['Build a counter and shelves.','Make small items to sell: cubes, pyramids.','Price them: 1 coin per tile used.'],'Counting, adding and talking about money.','Have a sale: everything half price.'],
+['robot','Robot friend','Pretend play',3,1,'none','Squares, rectangles, triangles','Design a robot, then give it a name and a job.',['Cube body, smaller cube head.','Rectangle arms and legs.','Decide what it does and tell its story.'],'Character design and language. Kids explain their design choices.','Build a robot that can hold a toy in its arms.'],
+['lantern','Glow lantern','Build',5,1,'Torch','Squares, triangles, LED tealight','Build a lantern around a battery tealight for a coloured glow.',['Build a cube or tall tower, open on top.','Drop a battery LED tealight inside (never a real flame).','Turn the lights off.'],'Light passes through see-through tiles and takes their colour.','Make a lantern that glows one colour on each side.'],
+['glass','Stained-glass window','Build',3,1,'Torch','Flat tiles of all shapes','Make a flat mosaic on a window or light table.',['Pick a picture: sun, flower, rainbow.','Lay tiles flat, edge to edge, with no gaps.','Look at it with light behind.'],'Tessellation: shapes fitting together with no gaps.','Use only triangles.'],
+['letters','Name builder','Maths',3,1,'none','Rectangles, squares, triangles','Build the letters of your name (or numbers) flat on the floor.',['Build the first letter of your name.','Which letters are easy (L, T, E)? Which are hard (S)?','Build your whole name.'],'Letter recognition, and straight versus curved lines.','Build numbers 0–9 and make a calculator.'],
+['bridge','Bridge challenge','Challenge',5,2,'none','Any tiles, 2 books, toy cars or coins','Span the gap between two books and test how much it holds.',['Put two books a hand-width apart.','Build a bridge across without touching the floor.','Load it with cars or coins one at a time.'],'Triangles and side walls make a beam stiffer. Engineers call it a truss.','Double the gap and try again.'],
+['quake','Earthquake test','Challenge',5,2,'none','Any tiles, a tray','Build on a tray, shake it, and see what survives.',['Build two towers: one with squares only, one with triangles.','Shake the tray gently, then harder.','Which one stays up longer?'],'Triangles do not change shape when pushed. Squares can fold into diamonds.','Add bracing and test again.'],
+['copy','Copy my build','Challenge',5,2,'none','Two matching sets of tiles','Build something hidden and describe it so your partner can copy it.',['Put a book up as a screen between you.','Builder describes their build without pointing.','Lift the screen and compare.'],'Precise words like left, behind, on top of, and listening skills.','Swap roles, or allow only 5 questions.'],
+['bag','Mystery shape bag','Maths',3,1,'none','A cloth bag, mixed tiles','Feel a tile inside a bag and guess its shape before pulling it out.',['Put mixed tiles in a bag.','Reach in, feel one and say its shape.','Pull it out to check.'],'Shapes have properties you can feel: number of corners and sides.','Ask for a shape: find me something with 3 corners.'],
+['sort','Rainbow sort race','Challenge',3,1,'none','A big mixed pile','Sort a pile into rainbow order against a timer.',['Tip all the tiles out.','Start a 1-minute timer.','Sort into colour piles in rainbow order.'],'Classifying by one property, and rainbow order.','Sort by shape instead, or by two things at once.'],
+['map','Map my room','Build',7,2,'none','Flat tiles','Build a top-down map of your bedroom on the floor.',['Choose one tile = one step.','Lay out walls, bed and door from above.','Hide a toy and give directions using the map.'],'Scale and maps, as seen from above.','Make a map of the garden or classroom.'],
+['marble','Zigzag marble run','Ball run & cars',5,2,'Ball run','Ball run pieces, squares for towers','Build a run that takes as long as possible for the ball to reach the bottom.',['Build a tall tower as the start.','Zigzag the track down the sides.','Time the ball. Rebuild to make it slower.'],'Gravity and slope: steeper is faster, more turns is slower.','Make the ball land in a cup at the end.'],
+['split','Two-path marble race','Ball run & cars',7,3,'Ball run','Ball run pieces, lots of squares','Split one start into two routes and race them.',['Build one shared start at the top.','Make a short steep route and a long gentle route.','Predict the winner, then race.'],'Testing a guess with fair trials. Run each route 3 times.','Add a loop or tunnel to one route.'],
+['ramp','Car ramp distance test','Ball run & cars',5,2,'Cars','Car pieces or toy cars, squares, rectangles','Build ramps of different heights and measure how far a car rolls.',['Build a ramp 1 tile high and let a car go.','Mark where it stops.','Try 2 and 3 tiles high.'],'Higher start = more energy = rolls further. Measuring and recording results.','Change the floor (rug or wood). What changes?'],
+['garage','Multi-storey garage','Ball run & cars',3,1,'Cars','Squares, rectangles, car pieces','Build a car park with ramps between floors.',['Build a ground floor of open boxes.','Lay flat squares on top as floor 2.','Lean rectangles as ramps between floors.'],'Planning levels and slopes.','Number the parking spaces and play a parking game.'],
+['tunnel','Tunnel road track','Ball run & cars',3,1,'Cars','Triangles, squares, car pieces','Make a road with tunnels and bridges for cars.',['Arch triangles over a road to make a tunnel.','Build a bridge from two towers and a flat top.','Drive cars through the course.'],'Spatial words: over, under, through.','Make a tunnel the car only just fits through.']
+];
+const ideas=I.map(a=>({id:a[0],t:a[1],cat:a[2],age:a[3],lvl:a[4],need:a[5],pcs:a[6],sum:a[7],steps:a[8],learn:a[9],twist:a[10]}));
+const col=k=>CATS.find(c=>c.k===k).c;
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+let st={cat:'',fav:[],done:[]};
+try{Object.assign(st,JSON.parse(localStorage.getItem('tileIdeas')||'{}'))}catch(e){}
+const save=()=>{try{localStorage.setItem('tileIdeas',JSON.stringify(st))}catch(e){}};
+const lv=n=>'●'.repeat(n)+'○'.repeat(3-n);
+const lvName=['','Easy','Medium','Tricky'];
+
+function chips(){
+  $('cats').innerHTML=[{k:'',c:'var(--ink)'},{k:'Favourites',c:'var(--acc)'},...CATS].map(c=>`<button class="chip" style="--c:${c.c}" data-k="${c.k}" aria-pressed="${st.cat===c.k}">${c.k&&c.k!=='Favourites'?'<i></i>':''}${c.k||'All'}</button>`).join('');
+}
+function list(){
+  const q=$('q').value.trim().toLowerCase(),age=+$('age').value,need=$('need').value;
+  return ideas.filter(d=>(!st.cat||(st.cat==='Favourites'?st.fav.includes(d.id):d.cat===st.cat))
+    &&(!age||d.age<=age)&&(!need||d.need===need)
+    &&(!q||[d.t,d.sum,d.pcs,d.learn,d.cat].join(' ').toLowerCase().includes(q)));
+}
+function render(){
+  const L=list();
+  $('grid').innerHTML=L.length?L.map(d=>`<button class="idea" style="--c:${col(d.cat)}" data-id="${d.id}">
+    <span class="flags">${st.done.includes(d.id)?'Tried ':''}${st.fav.includes(d.id)?'<span class="f">★</span>':''}</span>
+    <h3>${esc(d.t)}</h3><p>${esc(d.sum)}</p>
+    <span class="meta"><span class="tag">${d.cat}</span><span class="tag">${d.age}+</span><span class="tag"><span class="dots">${lv(d.lvl)}</span> ${lvName[d.lvl]}</span>${d.need!=='none'?`<span class="tag need">${d.need}</span>`:''}</span>
+  </button>`).join(''):'<div class="empty">No ideas match. Try clearing the search or filters.</div>';
+  $('count').textContent=`Showing ${L.length} of ${ideas.length}`;
+  $('sTotal').textContent=ideas.length;$('sDone').textContent=st.done.length;$('sFav').textContent=st.fav.length;
+}
+function open(id){
+  const d=ideas.find(x=>x.id===id);if(!d)return;
+  const f=st.fav.includes(id),dn=st.done.includes(id);
+  $('dlg').style.setProperty('--c',col(d.cat));
+  $('dlg').innerHTML=`<div class="dh"><div class="meta" style="margin-bottom:10px"><span class="tag">${d.cat}</span><span class="tag">Ages ${d.age}+</span><span class="tag">${lvName[d.lvl]}</span></div><h2 id="dT">${esc(d.t)}</h2></div>
+  <div class="db"><p>${esc(d.sum)}</p>
+  <h3>You need</h3><p>${esc(d.pcs)}</p>
+  <h3>How to</h3><ol>${d.steps.map(s=>`<li>${esc(s)}</li>`).join('')}</ol>
+  <h3>What it teaches</h3><p>${esc(d.learn)}</p>
+  <div class="twist"><b>Harder twist:</b> ${esc(d.twist)}</div></div>
+  <div class="acts"><button data-a="fav" class="${f?'on':''}">${f?'★ Favourite':'☆ Favourite'}</button><button data-a="done" class="${dn?'on':''}">${dn?'✓ Tried it':'Mark as tried'}</button><button data-a="next">Another idea</button><button data-a="close" class="x">Close</button></div>`;
+  $('dlg').dataset.id=id;
+  if(!$('dlg').open)$('dlg').showModal();
+}
+const tog=(arr,id)=>arr.includes(id)?arr.filter(x=>x!==id):[...arr,id];
+function random(){const L=list().length?list():ideas;open(L[Math.floor(Math.random()*L.length)].id)}
+
+$('cats').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;st.cat=b.dataset.k;save();chips();render()});
+$('grid').addEventListener('click',e=>{const b=e.target.closest('.idea');if(b)open(b.dataset.id)});
+['q','age','need'].forEach(i=>$(i).addEventListener('input',render));
+$('surprise').addEventListener('click',random);
+$('dlg').addEventListener('click',e=>{
+  const dlg=$('dlg'),id=dlg.dataset.id;
+  if(e.target===dlg){dlg.close();return}
+  const a=e.target.closest('[data-a]')?.dataset.a;if(!a)return;
+  if(a==='close')dlg.close();
+  else if(a==='next')random();
+  else{st[a]=tog(st[a],id);save();render();open(id)}
+});
+chips();render();
+}
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>
